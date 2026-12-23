@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval';worker-src 'self';object-src 'none';img-src 'self' data: blob:;form-action 'none'"><title>Operator Desk · Manufacturing pilot</title><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="studio.css">
+<header><b><i></i>Operator Desk</b><span id="mode"></span><button id="settings"><img src="icons/settings-2.svg" alt="">Connections</button><button id="toggleERP" aria-pressed="false"><img src="icons/panels-top-left.svg" alt="">Practice ERP</button></header>
+<main><section id="rail"><h1><img src="icons/inbox.svg" alt="">Inbox</h1><p id="status">Starting…</p>
+<button id="import" class="primary"><img src="icons/file-up.svg" alt="">Add documents</button>
+<input id="files" type="file" multiple hidden accept=".pdf,.csv,.tsv,.xlsx,.png,.jpg,.jpeg,.txt,.webp">
+<details id="reminders" hidden><summary id="alertCount"></summary>
+<p>Acknowledging silences this reminder only. A new deadline stage will still alert you. It does not complete the job.</p>
+<div id="alerts"></div></details>
+<div id="filterBox" hidden><input type="search" id="findDoc" aria-label="Search inbox" placeholder="Search inbox"><small id="matches" role="status"></small></div><div id="jobs"></div><div id="empty">New documents from connected folders and accounts will appear here.</div>
+<footer><button id="draftList"><img src="icons/panels-top-left.svg" alt="">Local bills</button><button id="open"><img src="icons/folder-open.svg" alt="">Open inbox folder</button><details><summary>Recent activity</summary><div id="log"></div></details></footer>
+<dialog id="bills" aria-labelledby="billTitle">
+<form method="dialog"><button aria-label="Close bill review" autofocus>Close</button></form>
+<h2 id="billTitle">Local bill review</h2>
+<p>Asports Zone practice only. Saving is disabled.</p>
+<div class="scanPanel"><button id="scanBill" class="primary"><img src="icons/file-up.svg" alt="">Read a bill PDF</button>
+<small>Up to 6 pages and 12 MB. Results stay on this computer.</small>
+<progress id="scanProgress" hidden aria-label="Reading bill"></progress>
+<div id="scanNote" role="status"></div></div>
+<div id="billStatus" role="status"></div><div id="billResults"></div>
+</dialog><dialog id="connections"><button id="closeSettings" aria-label="Close"><img src="icons/x.svg" alt=""></button><h2>Connections</h2><p>Choose where orders arrive and how to review them.</p>
+<details><summary>Local inbox <span id="folderHealth"></span></summary>
+<p id="root"></p><button id="folder">Choose folder</button></details>
+<details><summary>Google Drive <span id="driveHealth"></span></summary>
+<p>Paste the folder link. Files directly inside it, including existing files, will enter review.</p>
+<p><label>Drive folder link<input id="drive" placeholder="https://drive.google.com/drive/folders/…"></label><button id="Drive">Connect Drive</button></p>
+<small>Requires a Google desktop OAuth client. Google requests read access to the account’s Drive. Use a dedicated account.</small></details>
+<details><summary>Gmail <span id="mailHealth"></span></summary>
+<p><label>Dedicated Gmail<input id="mail" placeholder="orders@company.com"></label>
+<label>Approved senders (optional)<input id="senders" placeholder="buyer@example.com, orders@example.com"></label>
+<small>Blank includes all new Inbox senders. Sender matching checks the From address only.</small><br>
+<button id="Gmail">Connect Gmail</button></p>
+<small>Requires a Google desktop OAuth client. Google requests read access to the mailbox. Only new Inbox mail enters review.</small></details>
+<details><summary>Browser ERP <span id="portalHealth">Setup required</span></summary>
+<p><label>Authorized ERP test page<input id="portal" placeholder="https://…"></label><button id="browser">Open in browser</button> <button id="extension">Show extension</button></p>
+<small>Load the extension in Chrome or Edge and click its icon on the permitted tab. Browser lessons stay separate. Live entries require confirmation.</small>
+<p id="portalHelp">Opening a page does not grant access. Authorize the extension on the target form.</p></details>
+<details><summary>Automation <span id="autoHealth"></span></summary>
+<p><label><input type="checkbox" id="auto"> Allow learned local order layouts after seven days</label></p><small>Applies only to eligible practice entries. Cloud files and stock changes require review.</small></details>
+</dialog></section>
+<section id="workspace"><div id="error" role="alert"></div>
+<div id="intro">
+<svg class="tray" viewBox="0 0 340 202" width="320" aria-hidden="true">
+<defs>
+<linearGradient id="paperShade" x2=".35" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e6e1"/></linearGradient>
+<linearGradient id="trayShade" x2=".9" y2=".4"><stop stop-color="#38b999"/><stop offset="1" stop-color="#047665"/></linearGradient>
+</defs>
+<ellipse cx="171" cy="177" rx="115" ry="9" fill="#204c3e" opacity=".09"/>
+<g fill="none" stroke="#7aaea2" stroke-dasharray="3 5"><path d="M12 111h36q13 0 13-13V74q0-10 10-10h44M236 89h49q10 0 10-10V59h34"/></g>
+<path fill="#03493e" d="M68 89q0-9 9-9h62l13 13h111q8 0 8 8v68H68z"/>
+<g class="sheets">
+<g transform="rotate(-16 151 112)"><rect x="95" y="33" width="104" height="121" rx="7" fill="#ffca72" stroke="#cc883c"/><path stroke="#ad6828" stroke-width="4" d="M111 51h32m-32 13h59m-59 12h58"/></g>
+<g transform="rotate(9 195 98)"><path fill="url(#paperShade)" stroke="#86a69d" d="M143 19h82l23 23v108H136V26q0-7 7-7z"/><path fill="#b4cfc6" d="M225 19v23h23z"/><path stroke="#126754" stroke-width="6" d="M151 40h41"/><path stroke="#9dbcb3" stroke-width="3" d="M151 54h74m-74 12h46"/><path fill="#c6e5da" d="M151 80h82v32h-82z"/><path stroke="#fff" stroke-width="2" d="M151 91h82m-82 10h82m-30-21v32"/></g></g>
+<path fill="url(#trayShade)" stroke="#0b7162" d="M57 116q-2-10 8-10h69l13 14h42l13-14h73q9 0 7 10l-10 53q-1 7-9 7H77q-8 0-9-7z"/>
+<rect x="143" y="140" width="53" height="12" rx="5" fill="#064d42"/><path stroke="#9bdfcb" stroke-width="2" d="M155 146h28"/>
+<circle cx="278" cy="130" r="21" fill="#daf8bc" stroke="#fff" stroke-width="4"/><path fill="none" stroke="#225540" stroke-linecap="round" stroke-width="3" d="m270 130 6 6 10-12"/>
+</svg>
+<h2>Drop a document here</h2>
+<p>Start with a bill, purchase order or stock sheet.<br>Review the extracted fields before entry.</p>
+<button id="browse" class="primary">Choose files</button><button id="sample">Try a sample order</button>
+<small>Excel, CSV, TSV, PDF, text or image · Up to 12 MB each</small></div>
+<div id="guide" hidden><strong id="nextTitle"></strong><p id="nextText"></p></div>
+<h2 id="docTitle"></h2><p id="selected"></p>
+<div id="photos"></div>
+<button hidden id="resume">Verify saved steps and finish missing entries</button>
+<div hidden id="stockCheck"><p id="stockInfo"></p>
+<label>Corrected outgoing quantity<input id="stockAmount" inputmode="decimal"></label>
+<small>Only change this if the source quantity was entered incorrectly. Otherwise reconcile stock and retry the original entry.</small>
+<button id="correctStock">Approve corrected quantity and retry</button></div>
+<details hidden id="transfer"><summary>Send a practice step to the browser</summary>
+<p>Paste the exact authorized form URL in step 1. Check the values below. The extension will prepare a draft only. Check for existing records first.</p>
+<select id="operation"></select><pre id="values"></pre>
+<button id="offer">Create one-use code</button>
+<label>Paste in the extension within two minutes<input readonly id="code"></label></details>
+<div id="lesson" hidden><label>Routine<select id="routine"></select></label>
+<div id="summaryGrid"></div><p id="matchCount"></p>
+<button id="watch">Watch one form</button> <button id="sequence">Learn a sequence</button> <button hidden id="finish">Finish lesson</button>
+<button id="cancelLesson" hidden>Cancel lesson</button>
+<p id="observed" role="status"></p><details><summary>Source and column matches</summary><pre id="preview"></pre>
+<div id="pairs"></div></details>
+<details><summary>Check values & correct a row</summary><p>Changes apply to this document. Finish choosing columns before correcting values.</p><select id="row" aria-label="Source row"></select><div id="corrections"></div><textarea id="edit" hidden></textarea></details>
+<p><label><input id="remember" type="checkbox" checked> Remember confirmed column matches</label></p>
+<p><label><input id="learnChange" type="checkbox"> Suggest my corrected assignments or milestones on future matching orders</label></p>
+<small>Matches the source, columns, customer, factory, project, product, inspection, order type and previous value. Always requires review.</small>
+<div id="action"><button id="approve" class="primary">Approve practice entry</button></div></div></section>
+<div id="register"><iframe id="erp" src="erp.html" title="Separate practice ERP"></iframe>
+<iframe hidden id="rehearsal" src="erp.html?sample" title="Sample register"></iframe></div></main>
+<script src="lib/fflate.js"></script><script src="lib/tesseract.min.js"></script><script src="plans.js"></script><script src="documents.js"></script><script src="pictures.js"></script><script src="app.js"></script><script src="studio.js"></script>

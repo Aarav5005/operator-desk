@@ -1,0 +1,58 @@
+body{--accent:#076957;--line:#dce5e1;--muted:#526961;color:#132f29;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif}
+header{box-shadow:0 1px 3px #0d3e3210;position:relative;z-index:1}
+header i{background:linear-gradient(135deg,#0e9f7e,#005546)}
+#mode{font-size:12px;color:#385e53;border-left:1px solid var(--line);padding-left:18px}
+button,details,input,select,textarea{border-color:var(--line);border-radius:10px}
+button{color:#23453b;transition:background .16s,box-shadow .16s,transform .16s}
+button:hover,#jobs button:hover,#jobs button.active{background:#e0f3ec;color:#075242;border-color:#acd8c9}
+button.primary{background:#076957;border:1px solid #005345;color:white;box-shadow:inset 0 1px #ffffff30,0 2px 3px #0e51341a}
+button.primary:hover{background:#035141;color:#fff}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #19856f;outline-offset:3px}
+#rail{background:#f3f7f5;padding:24px 20px}
+#rail h1{letter-spacing:-.7px;margin-top:0}
+#rail>*{flex-shrink:0}
+#rail #empty{line-height:1.6;font-size:13px;margin:18px 2px}
+#jobs:empty{display:none}
+#filterBox{margin-top:14px}
+#jobs button.active{box-shadow:inset 3px 0 #076957}
+#workspace:has(#intro:not([hidden])){background:radial-gradient(#cee0d877 .85px,transparent 1px) center/19px 19px,#fbfcfb;align-content:safe center;container-type:inline-size}
+#intro{border:1px solid #d5e5de;box-shadow:0 16px 56px #23493909,0 2px 4px #23493906;background:white;border-radius:24px;width:min(640px,100cqw);padding:clamp(16px,5vh,58px) 12px}
+#intro svg{width:min(310px,80%);height:min(27vh,190px)}
+#intro h2{font-size:clamp(24px,5cqw,36px);letter-spacing:-.045em;line-height:1.2;margin:10px 0 14px}
+#intro p{font-size:15px;margin:0 auto 22px}
+#intro small{font-size:12px}
+#workspace.drag #intro{border-color:#179376;background:#eefff7}
+summary,#nextTitle{color:#0b5f4e}
+#guide,th{background:#e9f5f0;color:#1c5646}
+td:first-child{background:#f6faf8}
+td,th{font-variant-numeric:tabular-nums}
+#connections{max-height:88vh;padding:28px}
+#connections h2{letter-spacing:-.7px;margin-top:0}
+#connections details[open]{border-color:#82baaa}
+@media(prefers-reduced-motion:no-preference){
+ .sheets{animation:arrive .65s cubic-bezier(.2,.8,.25,1)}
+ dialog[open]{animation:reveal .2s ease-out}
+ @keyframes arrive{from{transform:translateY(-15px);opacity:0}}
+ @keyframes reveal{from{transform:translateY(5px);opacity:.4}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:950px),(max-height:640px){#intro{padding:16px 8px}#workspace{padding:18px}#intro button{padding:10px}#rail{padding:18px 12px}#intro svg{height:130px}#mode{display:none}}
+@media(max-width:720px){header button img{display:none}header b{font-size:15px}header{padding:0 8px}#intro p{font-size:13px}}
+#bills{width:min(600px,95vw);max-height:90vh;overflow-wrap:anywhere}
+#bills form{float:right}
+#bills h2{margin:4px 0}
+#billResults article{padding:18px 0;border-top:1px solid var(--line)}
+#billResults strong{display:block;font-size:17px}
+#billResults small{display:block;margin:4px 0}
+#billResults b{display:block;font-size:14px;color:#8b4904}
+#billResults p{font-variant-numeric:tabular-nums;margin:8px 0}
+#billResults li{margin:6px 0}
+#billResults button{color:#075242;background:#e0f3ec}
+#billResults button:disabled{opacity:.7}
+#billStatus:not(:empty){padding:12px;background:#f4f8f6;margin-bottom:12px}
+.scanPanel{padding:16px;border-radius:14px;background:#eff7f3;margin:18px 0}
+.scanPanel small{display:block;margin:6px 0}
+#scanNote:not(:empty){margin-top:8px;font-weight:600;color:#044e42}
+#scanProgress{width:100%;height:6px;accent-color:#076957}
+#scanBill:disabled{opacity:.65;cursor:wait}

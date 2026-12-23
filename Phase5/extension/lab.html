@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Operator Desk · Document entry</title><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="entry.css"></head><body class="lab"><aside>
+<header><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#7de1bd"/><path d="M7 16 18 9 29 16 18 23Z M7 22 18 29 29 22" stroke="#113836" fill="none" stroke-width="2.4"/></svg><div>Operator Desk<small>Document entry</small></div><button id="settings" aria-label="Planner settings">⚙ Settings</button></header>
+<div class="meter"><span id="mode">Local execution</span><span id="cost">0 AI requests</span></div>
+<section id="setup" hidden><h2>Optional planner</h2><p>File reading, teaching and filling work offline. To suggest a mapping with DeepSeek, use the owner gateway and a company token. Never paste a provider key.</p><label>Gateway origin<input id="host" value="http://127.0.0.1:8767"></label><label>Company token<input id="token" type="password" autocomplete="off"></label><button id="pair" class="primary">Connect this session</button><button id="unpair">Disconnect</button><p id="usage"></p>
+<button id="propose">Ask DeepSeek</button>
+<div id="review" hidden><h3>One paid design request</h3><p>Check the task and labels below for private information. A cache hit is free.</p><pre id="payload"></pre><button id="pay" class="primary">Request one plan</button><button id="dismiss">Cancel</button></div></section>
+<div id="feedback" role="status">Choose a document. Open a blank ERP form in the selected tab.</div>
+<section><h2><span class="step">1</span> Read a document</h2>
+<a class="orders" href="/orders" target="_blank" rel="noopener">Open PO register &nbsp; · &nbsp; Import many rows ↗</a>
+<div id="examples"><select id="kind" aria-label="Practice task"><option>Bill</option><option>PO</option><option>GRN</option><option>Inspection</option></select><button id="example">Sample</button><button id="another">Next sample</button></div>
+<label id="upload"><input id="file" type="file" accept=".pdf,.xlsx,.docx,.csv,.tsv,.txt,.jpg,.jpeg,.png,.webp"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M3 14v6h18v-6"/></svg><span>Choose a file or drop it here<small>PDF, image, Excel, Word, CSV or text</small></span></label>
+<p id="docname"></p><p id="notice"></p>
+<details id="evidence" hidden><summary>Compare with extracted text</summary><pre id="raw"></pre></details>
+<div id="editor"></div>
+<details id="advanced"><summary>Paste data or edit field names</summary><label>One field per line<textarea rows="6" id="source" spellcheck="false" placeholder="Supplier = Lake Textiles&#10;Bill number = INV-100"></textarea></label><button id="apply">Use these values</button></details>
+</section>
+<section id="lesson"><div class="line"><h2><span class="step">2</span> Teach the form</h2><button id="scan">Scan form</button></div><p id="target">Open the extension on the ERP tab.</p>
+<label>Entry type<input id="goal" maxlength="350" value="Enter Bill" placeholder="Enter Bill" autocomplete="off"></label>
+<p id="guide">Choose Match fields to check suggested pairs, or Start watching and fill the form once yourself.</p>
+<div class="line"><button id="match" class="primary">Match fields</button><button id="watch">Start watching</button><button id="finish" class="primary" hidden>Finish lesson</button><button id="cancel" hidden>Stop</button></div>
+<div id="plan"></div><button class="primary" id="approve" hidden>Confirm &amp; remember</button></section>
+<section id="final"><h2><span class="step">3</span> Check &amp; fill</h2><p>Use an empty form. Some systems save changes immediately.</p><div id="preview"></div>
+<label class="check"><input type="checkbox" id="practiceReview">Open the simulator’s review screen after filling.</label>
+<label class="check"><input type="checkbox" id="allowed" disabled>I checked all values against the original and this form is safe to fill.</label><button id="run" class="primary wide" disabled>Fill &amp; verify locally</button><p>You control the final save. No AI call during entry.</p></section>
+</aside><main><div class="labhead"><div><b>Practice workspace</b><p>Fictional ERP &nbsp; / &nbsp; No live records</p></div><button id="reset">Restart practice form</button></div><iframe id="practice" title="Practice ERP" src="/trade.html#Bill"></iframe><div class="foot"><b>Test a second document</b><p>Confirm the matches once. Clear the draft, choose Next sample and check the new values before filling again. For two items, add a row before scanning.</p></div></main><script src="lib/fflate.js"></script><script src="lib/tesseract.min.js"></script><script src="plans.js"></script><script src="observer.js"></script><script src="documents.js"></script><script src="panel.js"></script><script src="entry.js"></script></body></html>

@@ -1,0 +1,3 @@
+PO,Date,Customer,Factory,Project,SKU,Description,Unit,Picture,Qty,Type,Milestones,Inspection,Inspector,Watcher,Approval,Deadline
+TR-814,2026-12-22,Cedar,Mill 4,Home,SKU-001,Oak chair,PCS,chair.jpg,15,New,PPM|Inline|Midline|Final|OCA|Prototype,Inline,Demo inspector,Demo watcher,Demo supervisor,2026-12-27
+TR-814,2026-12-22,Cedar,Mill 4,Home,SKU-002,Oak table,PCS,table.jpg,5,New,PPM|Inline|Midline|Final|OCA|Prototype,Inline,Demo inspector,Demo watcher,Demo supervisor,2026-12-27

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Operator Desk · ERP assistant",
+  "version": "0.5.1",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; worker-src 'self'"
+  },
+  "description": "Learn and replay an approved field plan on the active ERP form. Optional owner-hosted DeepSeek planning.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Open Operator Desk on this form"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  }
+}
